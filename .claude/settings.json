@@ -16,5 +16,29 @@
       "Read(./**/service-account*.json)",
       "Read(./.claude/settings.local.json)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" ] && python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" ] && python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" || true",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
   }
 }
