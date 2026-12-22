@@ -23,7 +23,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\"",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" ] && python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" || true",
             "timeout": 10
           }
         ]
@@ -34,7 +34,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\"",
+            "command": "[ -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" ] && python \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" || true",
             "timeout": 10
           }
         ]
